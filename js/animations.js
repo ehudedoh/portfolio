@@ -1,0 +1,136 @@
+/* ============================================================
+   animations.js — scroll reveal, hero interaction, cursor, magnetic
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  /* ------------------------------------------------------------
+     Scroll reveal
+  ------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll('.reveal, .timeline');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          /* stagger within a batch */
+          setTimeout(() => entry.target.classList.add('is-visible'), i * 40);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* ------------------------------------------------------------
+     Hero pipeline animation (IDEA → CODE → HARDWARE → REAL WORLD)
+  ------------------------------------------------------------ */
+  const stages = document.querySelectorAll('[data-stage]');
+  if (stages.length && !prefersReduced) {
+    let idx = 0;
+    const step = () => {
+      stages.forEach((s, i) => s.classList.toggle('is-on', i === idx));
+      idx = (idx + 1) % stages.length;
+      setTimeout(step, 1400);
+    };
+    step();
+  } else {
+    stages.forEach(s => s.classList.add('is-on'));
+  }
+
+  /* ------------------------------------------------------------
+     Hero parallax (subtle, on scroll)
+  ------------------------------------------------------------ */
+  const heroSvg = document.querySelector('[data-hero-svg]');
+  if (heroSvg && !prefersReduced) {
+    let raf = null;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        heroSvg.style.transform = `translateY(${Math.min(y * 0.15, 120)}px)`;
+        raf = null;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ------------------------------------------------------------
+     Custom cursor (desktop only)
+  ------------------------------------------------------------ */
+  if (!isTouch && !prefersReduced) {
+    const cursor = document.querySelector('[data-cursor]');
+    const dot = cursor?.querySelector('.cursor__dot');
+    const ring = cursor?.querySelector('.cursor__ring');
+    const label = cursor?.querySelector('[data-cursor-label]');
+
+    if (cursor && dot && ring) {
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+      }, { passive: true });
+
+      const loop = () => {
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+        ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+        requestAnimationFrame(loop);
+      };
+      loop();
+
+      /* hover states */
+      const setLabel = (txt) => label && (label.textContent = txt);
+      document.querySelectorAll('a, button, [data-magnetic], .project-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          const l = el.dataset.cursor || el.classList.contains('project-card') ? 'VIEW' : '';
+          ring.setAttribute('data-cursor-label', l);
+          setLabel(l);
+        });
+        el.addEventListener('mouseleave', () => {
+          ring.removeAttribute('data-cursor-label');
+          setLabel('');
+        });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------
+     Magnetic buttons (desktop, subtle)
+  ------------------------------------------------------------ */
+  if (!isTouch && !prefersReduced) {
+    document.querySelectorAll('[data-magnetic]').forEach(el => {
+      const strength = 0.25;
+      let raf = null;
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+
+      const animate = () => {
+        cx += (tx - cx) * 0.18;
+        cy += (ty - cy) * 0.18;
+        el.style.transform = `translate(${cx}px, ${cy}px)`;
+        if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) {
+          raf = requestAnimationFrame(animate);
+        } else {
+          raf = null;
+        }
+      };
+
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        tx = (e.clientX - (r.left + r.width / 2)) * strength;
+        ty = (e.clientY - (r.top + r.height / 2)) * strength;
+        if (!raf) raf = requestAnimationFrame(animate);
+      });
+      el.addEventListener('mouseleave', () => {
+        tx = 0; ty = 0;
+        if (!raf) raf = requestAnimationFrame(animate);
+      });
+    });
+  }
+})();

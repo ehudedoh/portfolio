@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ehud Edoh — Software Engineer · IoT · Prototyping</title>
+    <meta name="description"
+        content="Ehud Edoh — Young software engineer based in Togo building practical technology at the intersection of software, IoT, electronics and prototyping." />
+    <meta name="author" content="Ehud Enam Edoh" />
+    <meta name="theme-color" content="#0E0F10" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ehud Edoh — Software Engineer · IoT · Prototyping" />
+    <meta property="og:description"
+        content="Young software engineer building practical technology for real-world problems." />
+    <meta property="og:url" content="https://ehudedoh.dev/" />
+    <meta property="og:image" content="assets/images/og-cover.jpg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ehud Edoh — Software Engineer · IoT · Prototyping" />
+    <meta name="twitter:description"
+        content="Young software engineer building practical technology for real-world problems." />
+
+    <link rel="canonical" href="https://ehudedoh.dev/" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ehud Enam Edoh",
+    "jobTitle": "Software Engineer",
+    "address": { "@type": "PostalAddress", "addressCountry": "TG" },
+    "knowsAbout": ["Software Engineering", "IoT", "Embedded Systems", "Prototyping", "Robotics"]
+  }
+  </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+    <!-- Custom cursor (desktop only) -->
+    <div class="cursor" data-cursor aria-hidden="true">
+        <div class="cursor__dot"></div>
+        <div class="cursor__ring"><span data-cursor-label></span></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="nav" data-nav>
+        <div class="nav__inner">
+            <a href="#hero" class="nav__logo" aria-label="Ehud Edoh — Home" data-logo>
+                <span>EH</span><span class="nav__logo-dot">.</span>
+            </a>
+
+            <nav class="nav__links" aria-label="Primary">
+                <a href="#about" data-nav-link>About</a>
+                <a href="#projects" data-nav-link>Projects</a>
+                <a href="#journey" data-nav-link>Journey</a>
+                <a href="#contact" data-nav-link>Contact</a>
+            </nav>
+
+            <div class="nav__meta">
+                <span class="nav__status" data-status>
+                    <span class="dot"></span><span data-status-text>ONLINE</span>
+                </span>
+                <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path class="theme-toggle__sun"
+                            d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4"
+                            stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <circle class="theme-toggle__sun" cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"
+                            fill="none" />
+                        <path class="theme-toggle__moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"
+                            stroke="currentColor" stroke-width="1.5" fill="none" />
+                    </svg>
+                </button>
+                <button class="nav__toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="menu" data-menu aria-hidden="true">
+        <div class="menu__inner">
+            <nav class="menu__links" aria-label="Mobile">
+                <a href="#about" data-menu-link><span>01</span>About</a>
+                <a href="#projects" data-menu-link><span>02</span>Projects</a>
+                <a href="#journey" data-menu-link><span>03</span>Journey</a>
+                <a href="#contact" data-menu-link><span>04</span>Contact</a>
+            </nav>
+            <div class="menu__foot">
+                <span>Lomé, Togo</span>
+                <span>6.1319° N, 1.2228° E</span>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+
+        <!-- HERO -->
+        <section id="hero" class="hero">
+            <div class="hero__grid" aria-hidden="true">
+                <svg class="hero__svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" data-hero-svg>
+                    <defs>
+                        <linearGradient id="lineFade" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#B7C24A" stop-opacity="0.05" />
+                            <stop offset="50%" stop-color="#B7C24A" stop-opacity="0.55" />
+                            <stop offset="100%" stop-color="#B7C24A" stop-opacity="0.05" />
+                        </linearGradient>
+                    </defs>
+                    <g stroke="url(#lineFade)" stroke-width="1" fill="none">
+                        <path class="hero__path"
+                            d="M100 500 C 300 500, 300 200, 500 200 S 700 500, 900 500 S 1100 200, 1200 200" />
+                        <path class="hero__path"
+                            d="M100 550 C 300 550, 300 250, 500 250 S 700 550, 900 550 S 1100 250, 1200 250" />
+                        <path class="hero__path"
+                            d="M100 450 C 300 450, 300 150, 500 150 S 700 450, 900 450 S 1100 150, 1200 150" />
+                    </g>
+                    <g class="hero__nodes">
+                        <circle cx="100" cy="500" r="3" data-node />
+                        <circle cx="500" cy="200" r="3" data-node />
+                        <circle cx="900" cy="500" r="3" data-node />
+                        <circle cx="1200" cy="200" r="3" data-node />
+                    </g>
+                </svg>
+                <div class="hero__pipeline" data-pipeline>
+                    <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
+                            class="pipeline__label">IDEA</span></div>
+                    <div class="pipeline__line"></div>
+                    <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
+                            class="pipeline__label">CODE</span></div>
+                    <div class="pipeline__line"></div>
+                    <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
+                            class="pipeline__label">HARDWARE</span></div>
+                    <div class="pipeline__line"></div>
+                    <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
+                            class="pipeline__label">REAL&nbsp;WORLD</span></div>
+                </div>
+            </div>
+
+            <div class="hero__content container">
+                <span class="label label--hero reveal">PORTFOLIO · 2026</span>
+                <h1 class="hero__title reveal">
+                    I build technology<br />
+                    that moves <em>beyond</em> the screen.
+                </h1>
+                <p class="hero__sub reveal">
+                    Software Engineering student working at the intersection of software, IoT,
+                    electronics and prototyping — turning real-world problems into working systems.
+                </p>
+                <div class="hero__actions reveal">
+                    <a href="#projects" class="btn btn--primary" data-magnetic>
+                        <span>View projects</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn--ghost" data-magnetic>Get in touch</a>
+                </div>
+                <div class="hero__foot reveal">
+                    <span class="mono">Based in Togo</span>
+                    <span class="mono hero__foot-sep">—</span>
+                    <span class="mono" data-currently-building>Currently building · AGROBOT V1</span>
+                </div>
+            </div>
+
+            <div class="hero__scroll" aria-hidden="true">
+                <span class="mono">SCROLL</span>
+                <span class="hero__scroll-line"></span>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">01 / WHO I AM</span>
+                    <h2 class="section__title">I don't just write code.<br />I like watching it become something.</h2>
+                </header>
+
+                <div class="about">
+                    <figure class="about__photo reveal">
+                        <img src="assets/images/headshot.png" alt="Portrait of Ehud Enam Edoh" width="800" height="1000"
+                            loading="lazy" decoding="async">
+                        <figcaption class="mono">Ehud Enam Edoh</figcaption>
+                    </figure>
+                    <div class="about__lede reveal">
+                        <p>
+                            I'm <strong>Ehud Enam Edoh</strong>, a Software Engineering student based in Togo.
+                            My work sits between two worlds that most people treat as separate:
+                            software that runs on screens, and systems that run in fields, on boards,
+                            on rooftops, in places where connectivity, power and budget are real constraints.
+                        </p>
+                        <p>
+                            I care about solving problems that exist — not problems I invented for a demo.
+                            That means I spend as much time understanding a context as I do writing code.
+                        </p>
+                    </div>
+
+                    <aside class="about__facts reveal" aria-label="Quick facts">
+                        <div class="fact">
+                            <span class="fact__k mono">Focus</span>
+                            <span class="fact__v">Software · IoT · Prototyping</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact__k mono">Currently</span>
+                            <span class="fact__v">Software Engineering student</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact__k mono">Building</span>
+                            <span class="fact__v">IDROTECH · AGROBOT</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact__k mono">Location</span>
+                            <span class="fact__v">Lomé, Togo</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact__k mono">Recognition</span>
+                            <span class="fact__v">Togo Code Run 2026 — 1st Prize</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW I BUILD -->
+        <section id="build" class="section section--build">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">02 / HOW I BUILD</span>
+                    <h2 class="section__title">A working method, not a workflow diagram.</h2>
+                </header>
+
+                <ol class="process" data-process>
+                    <li class="process__step reveal" data-step>
+                        <span class="process__num mono">01</span>
+                        <h3 class="process__title">Understand</h3>
+                        <p class="process__desc">Spend time in the problem before touching a keyboard. Who is affected?
+                            What's the real constraint?</p>
+                        <p class="process__detail">Field notes, conversations, context — not assumptions.</p>
+                    </li>
+                    <li class="process__step reveal" data-step>
+                        <span class="process__num mono">02</span>
+                        <h3 class="process__title">Explore</h3>
+                        <p class="process__desc">Map possible approaches. Compare trade-offs between complexity, cost
+                            and feasibility on the ground.</p>
+                        <p class="process__detail">Sketches, reference systems, sensor options, energy budget.</p>
+                    </li>
+                    <li class="process__step reveal" data-step>
+                        <span class="process__num mono">03</span>
+                        <h3 class="process__title">Prototype</h3>
+                        <p class="process__desc">Build the smallest version that can fail usefully. Get something
+                            physical or running fast.</p>
+                        <p class="process__detail">Breadboard, first script, first API call.</p>
+                    </li>
+                    <li class="process__step reveal" data-step>
+                        <span class="process__num mono">04</span>
+                        <h3 class="process__title">Build</h3>
+                        <p class="process__desc">Turn the prototype into something stable enough to be tested by someone
+                            other than me.</p>
+                        <p class="process__detail">Structure, integration, real inputs.</p>
+                    </li>
+                    <li class="process__step reveal" data-step>
+                        <span class="process__num mono">05</span>
+                        <h3 class="process__title">Test</h3>
+                        <p class="process__desc">Test in the environment it's meant for. Most failures only appear
+                            there.</p>
+                        <p class="process__detail">Field conditions, unstable power, unreliable links.</p>
+                    </li>
+                    <li class="process__step reveal" data-step>
+                        <span class="process__num mono">06</span>
+                        <h3 class="process__title">Improve</h3>
+                        <p class="process__desc">Rewrite, simplify, remove what isn't essential. Iteration is the actual
+                            work.</p>
+                        <p class="process__detail">Ship, observe, iterate.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECT -->
+        <section id="featured" class="section section--featured">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">03 / FEATURED PROJECT</span>
+                    <h2 class="section__title">IDROTECH</h2>
+                    <p class="section__lede">
+                        Smart irrigation system combining IoT, solar energy and software
+                        to optimise agricultural water management.
+                    </p>
+                    <div class="badge-row reveal">
+                        <span class="badge badge--accent">Togo Code Run 2026 · 1st Prize</span>
+                        <span class="badge">IoT</span>
+                        <span class="badge">Embedded</span>
+                        <span class="badge">Software</span>
+                    </div>
+                </header>
+
+                <div class="case" data-case>
+                    <div class="case__rail" role="tablist" aria-label="IDROTECH case study sections">
+                        <button class="case__tab is-active" data-case-tab="problem" role="tab"
+                            aria-selected="true">Problem</button>
+                        <button class="case__tab" data-case-tab="system" role="tab"
+                            aria-selected="false">System</button>
+                        <button class="case__tab" data-case-tab="hardware" role="tab"
+                            aria-selected="false">Hardware</button>
+                        <button class="case__tab" data-case-tab="software" role="tab"
+                            aria-selected="false">Software</button>
+                        <button class="case__tab" data-case-tab="result" role="tab"
+                            aria-selected="false">Result</button>
+                    </div>
+
+                    <div class="case__body">
+                        <article class="case__panel is-active" data-case-panel="problem" role="tabpanel">
+                            <h3>Problem</h3>
+                            <p>Small-scale farmers often irrigate based on habit rather than soil condition — wasting
+                                water and energy, especially where supply is limited and irregular.</p>
+                            <ul class="case__list">
+                                <li>Water applied without reading soil moisture.</li>
+                                <li>Manual or timer-based irrigation, disconnected from reality.</li>
+                                <li>Limited access to reliable power for pumping systems.</li>
+                            </ul>
+                        </article>
+
+                        <article class="case__panel" data-case-panel="system" role="tabpanel" hidden>
+                            <h3>System</h3>
+                            <p>A monitoring and control layer that reads soil conditions, decides whether irrigation is
+                                needed, and reports back to a dashboard.</p>
+                            <div class="arch" aria-label="System architecture">
+                                <div class="arch__node">Sensor</div>
+                                <div class="arch__arrow" aria-hidden="true">↓</div>
+                                <div class="arch__node">ESP32</div>
+                                <div class="arch__arrow" aria-hidden="true">↓</div>
+                                <div class="arch__node">Backend</div>
+                                <div class="arch__arrow" aria-hidden="true">↓</div>
+                                <div class="arch__node">Database</div>
+                                <div class="arch__arrow" aria-hidden="true">↓</div>
+                                <div class="arch__node arch__node--accent">Dashboard</div>
+                            </div>
+                        </article>
+
+                        <article class="case__panel" data-case-panel="hardware" role="tabpanel" hidden>
+                            <h3>Hardware</h3>
+                            <p>The physical layer is intentionally minimal — off-the-shelf parts, chosen for
+                                availability and repairability in a local context.</p>
+                            <ul class="case__list">
+                                <li>ESP32 microcontroller as the field controller.</li>
+                                <li>Soil moisture sensor as the primary input.</li>
+                                <li>Solar-assisted power to reduce grid dependency.</li>
+                                <li>Relay-driven pump control.</li>
+                            </ul>
+                        </article>
+
+                        <article class="case__panel" data-case-panel="software" role="tabpanel" hidden>
+                            <h3>Software</h3>
+                            <p>The software layer collects readings, exposes them through an API, and renders them into
+                                something a farmer or technician can read at a glance.</p>
+                            <ul class="case__list">
+                                <li>Embedded firmware on the ESP32.</li>
+                                <li>Backend service handling ingestion and history.</li>
+                                <li>Database for readings and events.</li>
+                                <li>Web dashboard for status and trends.</li>
+                            </ul>
+                        </article>
+
+                        <article class="case__panel" data-case-panel="result" role="tabpanel" hidden>
+                            <h3>Result</h3>
+                            <p>IDROTECH was awarded <strong>1st Prize at Togo Code Run 2026</strong>. The prototype
+                                demonstrated the full chain: reading soil, deciding, acting, and reporting — with
+                                hardware chosen to be buildable locally.</p>
+                            <p class="case__note">Next steps focus on field testing, sensor calibration, and simplifying
+                                the dashboard for non-technical users.</p>
+                        </article>
+                    </div>
+
+                    <div class="case__dna" aria-label="Project DNA">
+                        <span class="case__dna-title mono">PROJECT DNA</span>
+                        <div class="dna">
+                            <div class="dna__axis"><span>Problem</span><span class="dna__bar" style="--v: 90%"></span>
+                            </div>
+                            <div class="dna__axis"><span>Software</span><span class="dna__bar" style="--v: 80%"></span>
+                            </div>
+                            <div class="dna__axis"><span>Hardware</span><span class="dna__bar" style="--v: 85%"></span>
+                            </div>
+                            <div class="dna__axis"><span>Impact</span><span class="dna__bar" style="--v: 70%"></span>
+                            </div>
+                            <div class="dna__axis"><span>Learning</span><span class="dna__bar" style="--v: 95%"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">04 / PROJECTS</span>
+                    <h2 class="section__title">Selected work & experiments.</h2>
+                </header>
+
+                <div class="filters reveal" role="tablist" aria-label="Project filters">
+                    <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+                    <button class="filter" data-filter="software" role="tab" aria-selected="false">Software</button>
+                    <button class="filter" data-filter="iot" role="tab" aria-selected="false">IoT</button>
+                    <button class="filter" data-filter="hardware" role="tab" aria-selected="false">Hardware</button>
+                    <button class="filter" data-filter="robotics" role="tab" aria-selected="false">Robotics</button>
+                </div>
+
+                <div class="projects" data-projects aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- BUILD LOG -->
+        <section id="log" class="section section--log">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">05 / BUILD LOG</span>
+                    <h2 class="section__title">Engineering notebook.</h2>
+                    <p class="section__lede">Short entries from things I've built, broken, tested or abandoned.</p>
+                </header>
+
+                <div class="log">
+                    <article class="log__entry reveal">
+                        <span class="log__tag mono">ESP32 / IoT</span>
+                        <h3 class="log__title">Stabilising sensor readings</h3>
+                        <p class="log__body">Raw soil-moisture readings drifted with supply voltage. Added averaging and
+                            calibration; the signal stopped jumping enough to be useful.</p>
+                        <span class="log__outcome mono">→ Learned: power quality changes what your sensor tells
+                            you.</span>
+                    </article>
+                    <article class="log__entry reveal">
+                        <span class="log__tag mono">3D PRINTING</span>
+                        <h3 class="log__title">Enclosure iterations</h3>
+                        <p class="log__body">First two enclosures cracked at the mounting points. Reinforced geometry
+                            and reprinted. Third version survived field handling.</p>
+                        <span class="log__outcome mono">→ Learned: mechanical design is a loop, not a
+                            deliverable.</span>
+                    </article>
+                    <article class="log__entry reveal">
+                        <span class="log__tag mono">BACKEND</span>
+                        <h3 class="log__title">Ingestion under bad links</h3>
+                        <p class="log__body">Unstable connectivity dropped readings. Switched to batching with retries
+                            instead of live push.</p>
+                        <span class="log__outcome mono">→ Learned: design for the worst network you'll see.</span>
+                    </article>
+                    <article class="log__entry reveal">
+                        <span class="log__tag mono">ROBOTICS</span>
+                        <h3 class="log__title">AGROBOT drivetrain</h3>
+                        <p class="log__body">4WD chassis handles uneven ground but drains power quickly. Currently
+                            tuning motor control and battery strategy.</p>
+                        <span class="log__outcome mono">→ Status: prototype, in development.</span>
+                    </article>
+                    <article class="log__entry reveal">
+                        <span class="log__tag mono">PROTOTYPING</span>
+                        <h3 class="log__title">The prototype that didn't ship</h3>
+                        <p class="log__body">A concept built early on had to be dropped — the components were too
+                            expensive to be reproducible locally. Killed it and moved on.</p>
+                        <span class="log__outcome mono">→ Learned: feasibility is a design constraint.</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- REALITY CHECK -->
+        <section class="section section--reality">
+            <div class="container">
+                <div class="reality reveal">
+                    <span class="label">REALITY CHECK</span>
+                    <h2 class="reality__title">Built under real constraints.</h2>
+                    <div class="reality__grid">
+                        <div><span class="mono">Budget</span>
+                            <p>Limited, so component choice matters more than spec sheets.</p>
+                        </div>
+                        <div><span class="mono">Hardware availability</span>
+                            <p>Design around what can actually be sourced and repaired here.</p>
+                        </div>
+                        <div><span class="mono">Connectivity</span>
+                            <p>Assumed unstable by default; the system should survive gaps.</p>
+                        </div>
+                        <div><span class="mono">Time</span>
+                            <p>Most work is done around studies — focus is a resource.</p>
+                        </div>
+                        <div><span class="mono">Field reality</span>
+                            <p>Dust, heat, uneven power. The lab is not the deployment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOURNEY -->
+        <section id="journey" class="section">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">06 / JOURNEY</span>
+                    <h2 class="section__title">A short timeline of what mattered so far.</h2>
+                </header>
+
+                <ol class="timeline">
+                    <li class="timeline__item reveal">
+                        <span class="timeline__year mono">—</span>
+                        <div class="timeline__body">
+                            <h3>Started Software Engineering</h3>
+                            <p>Began formal studies, with a growing interest in systems that go beyond the browser.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <span class="timeline__year mono">—</span>
+                        <div class="timeline__body">
+                            <h3>First IoT experiments</h3>
+                            <p>Breadboards, sensors, microcontrollers — and a lot of unstable readings.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <span class="timeline__year mono">2026</span>
+                        <div class="timeline__body">
+                            <h3>IDROTECH · Togo Code Run 2026</h3>
+                            <p>Built and presented a smart irrigation system combining IoT, solar energy and software.
+                                Awarded 1st Prize.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <span class="timeline__year mono">2026</span>
+                        <div class="timeline__body">
+                            <h3>AGROBOT (in development)</h3>
+                            <p>Low-cost agricultural robotics prototype — 4WD rover, embedded control,
+                                prototyping-focused design.</p>
+                        </div>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <span class="timeline__year mono">Now</span>
+                        <div class="timeline__body">
+                            <h3>Building, iterating, learning</h3>
+                            <p>Exploring the space between software, embedded systems and real-world deployment.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">07 / SELECTED ACHIEVEMENTS</span>
+                    <h2 class="section__title">Recognition so far.</h2>
+                </header>
+
+                <div class="achievements">
+                    <article class="achievement reveal">
+                        <span class="achievement__year mono">2026</span>
+                        <h3 class="achievement__title">Togo Code Run — 1st Prize</h3>
+                        <p class="achievement__desc">Awarded for IDROTECH, a smart irrigation system combining IoT,
+                            solar energy and software for agricultural water management.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH -->
+        <section id="tech" class="section">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">08 / TOOLS & TECHNOLOGY</span>
+                    <h2 class="section__title">What I work with — and where.</h2>
+                </header>
+
+                <div class="tech">
+                    <div class="tech__list reveal">
+                        <div class="tech__group">
+                            <h3 class="tech__group-title mono">SOFTWARE</h3>
+                            <div class="tech__chips">
+                                <button class="chip" data-tech="html">HTML</button>
+                                <button class="chip" data-tech="css">CSS</button>
+                                <button class="chip" data-tech="javascript">JavaScript</button>
+                                <button class="chip" data-tech="python">Python</button>
+                                <button class="chip" data-tech="django">Django</button>
+                                <button class="chip" data-tech="flask">Flask</button>
+                                <button class="chip" data-tech="react">React</button>
+                            </div>
+                        </div>
+                        <div class="tech__group">
+                            <h3 class="tech__group-title mono">DATA / BACKEND</h3>
+                            <div class="tech__chips">
+                                <button class="chip" data-tech="rest">REST APIs</button>
+                                <button class="chip" data-tech="databases">Databases</button>
+                                <button class="chip" data-tech="supabase">Supabase</button>
+                                <button class="chip" data-tech="auth">Authentication</button>
+                            </div>
+                        </div>
+                        <div class="tech__group">
+                            <h3 class="tech__group-title mono">EMBEDDED / IOT</h3>
+                            <div class="tech__chips">
+                                <button class="chip" data-tech="esp32">ESP32</button>
+                                <button class="chip" data-tech="sensors">Sensors</button>
+                                <button class="chip" data-tech="microcontrollers">Microcontrollers</button>
+                                <button class="chip" data-tech="embedded">Embedded systems</button>
+                            </div>
+                        </div>
+                        <div class="tech__group">
+                            <h3 class="tech__group-title mono">HARDWARE</h3>
+                            <div class="tech__chips">
+                                <button class="chip" data-tech="electronics">Electronics</button>
+                                <button class="chip" data-tech="3dprinting">3D printing</button>
+                                <button class="chip" data-tech="prototyping">Prototyping</button>
+                            </div>
+                        </div>
+                        <div class="tech__group tech__group--exploring">
+                            <h3 class="tech__group-title mono">EXPLORING</h3>
+                            <div class="tech__chips">
+                                <button class="chip" data-tech="ai">AI</button>
+                                <button class="chip" data-tech="robotics">Robotics</button>
+                                <button class="chip" data-tech="datascience">Data Science</button>
+                            </div>
+                            <p class="tech__note">Domains I'm actively learning — not claims of expertise.</p>
+                        </div>
+                    </div>
+
+                    <aside class="tech__panel reveal" data-tech-panel>
+                        <span class="mono tech__panel-kicker">SELECTED</span>
+                        <h3 class="tech__panel-title" data-tech-title>Select a technology</h3>
+                        <p class="tech__panel-cat" data-tech-cat></p>
+                        <p class="tech__panel-desc" data-tech-desc>Hover or tap a chip to see how I've used it in real
+                            projects.</p>
+                        <div class="tech__panel-projects" data-tech-projects></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEYOND CODE -->
+        <section id="beyond" class="section section--beyond">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">09 / BEYOND CODE</span>
+                    <h2 class="section__title">The parts that don't fit on a résumé line.</h2>
+                </header>
+                <div class="beyond">
+                    <p class="beyond__lede reveal">
+                        Most of what I've learned didn't come from a course. It came from building
+                        with other people, under time pressure, with hardware that refused to cooperate.
+                    </p>
+                    <div class="beyond__cols">
+                        <div class="reveal">
+                            <h3>Working in teams</h3>
+                            <p>Competitions and group projects taught me that clarity is a technical skill. Explaining a
+                                decision well is often worth more than the decision itself.</p>
+                        </div>
+                        <div class="reveal">
+                            <h3>Building with constraints</h3>
+                            <p>Limited parts, limited time. The constraint isn't the obstacle — it's part of the design
+                                problem to solve.</p>
+                        </div>
+                        <div class="reveal">
+                            <h3>Communicating work</h3>
+                            <p>Pitching a technical system to non-technical judges or users forces me to strip away
+                                jargon and get to the actual point.</p>
+                        </div>
+                        <div class="reveal">
+                            <h3>Iterating without ego</h3>
+                            <p>Killing something I built is not a failure. Keeping a bad idea alive is.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHILOSOPHY -->
+        <section id="philosophy" class="section section--philosophy">
+            <div class="container">
+                <blockquote class="philosophy reveal">
+                    <p>Technology becomes meaningful when it stops being a demo and starts being useful to someone who
+                        doesn't care how it was built.</p>
+                    <cite class="mono">— Ehud Edoh</cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section section--contact">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="label">10 / CONTACT</span>
+                    <h2 class="section__title">Have a problem worth building around?</h2>
+                </header>
+
+                <div class="contact">
+                    <div class="contact__channels reveal">
+                        <a class="contact__link" href="mailto:ehudedoh@gmail.com" data-magnetic>
+                            <span class="mono">Email</span><span>ehudedoh@gmail.com</span>
+                        </a>
+                        <a class="contact__link" href="https://github.com/ehudedoh" target="_blank" rel="noopener"
+                            data-magnetic>
+                            <span class="mono">GitHub</span><span>github.com/ehudedoh</span>
+                        </a>
+                        <a class="contact__link" href="www.linkedin.com/in/ehud-edoh-76911b372" target="_blank"
+                            rel="noopener" data-magnetic>
+                            <span class="mono">LinkedIn</span><span>linkedin.com/in/ehudedoh</span>
+                        </a>
+                        <p class="contact__note mono">Replace the links above with your real profiles before publishing.
+                        </p>
+                    </div>
+
+                    <form class="contact__form reveal" data-contact-form novalidate>
+                        <div class="field">
+                            <label for="cf-name" class="mono">Name</label>
+                            <input id="cf-name" name="name" type="text" autocomplete="name" required />
+                            <span class="field__err" data-err="name"></span>
+                        </div>
+                        <div class="field">
+                            <label for="cf-email" class="mono">Email</label>
+                            <input id="cf-email" name="email" type="email" autocomplete="email" required />
+                            <span class="field__err" data-err="email"></span>
+                        </div>
+                        <div class="field">
+                            <label for="cf-message" class="mono">Message</label>
+                            <textarea id="cf-message" name="message" rows="5" required></textarea>
+                            <span class="field__err" data-err="message"></span>
+                        </div>
+                        <button type="submit" class="btn btn--primary" data-contact-submit data-magnetic>
+                            <span data-contact-label>Send message</span>
+                        </button>
+                        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="container footer__inner">
+                <div class="footer__brand">
+                    <strong>Ehud Edoh</strong>
+                    <span class="mono">Software Engineering · IoT · Prototyping</span>
+                </div>
+                <div class="footer__links">
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+                    <a href="mailto:ehudedoh@gmail.com">Email</a>
+                </div>
+                <div class="footer__meta">
+                    <span class="mono">© 2026 Ehud Edoh</span>
+                    <span class="mono footer__built">Built with curiosity.</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- PROJECT CASE STUDY MODAL -->
+    <div class="modal" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal__backdrop" data-modal-close></div>
+        <div class="modal__panel" role="document">
+            <button class="modal__close" data-modal-close aria-label="Close case study">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+            </button>
+            <div class="modal__content" data-modal-content></div>
+        </div>
+    </div>
+
+    <!-- EASTER EGG TOAST -->
+    <div class="egg" data-egg aria-hidden="true">Keep building.</div>
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/projects.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/contact.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>

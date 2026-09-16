@@ -1,0 +1,23 @@
+portfolio/
+│
+├── index.html
+│
+├── css/
+│   ├── style.css          (base, layout, composants)
+│   ├── responsive.css     (media queries)
+│   └── animations.css     (keyframes, scroll reveal, reduced-motion)
+│
+├── js/
+│   ├── main.js            (bootstrap + system status + currently building)
+│   ├── navigation.js      (nav sticky, menu mobile, active section)
+│   ├── animations.js      (scroll reveal, hero interaction, cursor)
+│   ├── projects.js        (données projets + filtrage + case study modal)
+│   ├── theme.js           (dark/light + localStorage + prefers-color-scheme)
+│   └── contact.js         (validation formulaire + états)
+│
+├── assets/
+│   ├── images/            (placeholders à remplacer)
+│   ├── icons/             (favicon SVG)
+│   └── projects/          (captures projets)
+│
+└── README.md
