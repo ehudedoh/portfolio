@@ -16,7 +16,8 @@
     <meta property="og:description"
         content="Young software engineer building practical technology for real-world problems." />
     <meta property="og:url" content="https://ehudedoh.dev/" />
-    <meta property="og:image" content="assets/images/og-cover.jpg" />
+    <!-- TODO: assets/images/og-cover.jpg n'existait pas -> pointe sur le headshot en attendant un vrai visuel 1200x630 -->
+    <meta property="og:image" content="assets/images/headshot.png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -199,8 +200,11 @@
 
                 <div class="about">
                     <figure class="about__photo reveal">
-                        <img src="assets/images/headshot.png" alt="Portrait of Ehud Enam Edoh" width="800" height="1000"
-                            loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="assets/images/headshot.webp" type="image/webp">
+                            <img src="assets/images/headshot.png" alt="Portrait of Ehud Enam Edoh" width="800" height="1000"
+                                loading="lazy" decoding="async">
+                        </picture>
                         <figcaption class="mono">Ehud Enam Edoh</figcaption>
                     </figure>
                     <div class="about__lede reveal">

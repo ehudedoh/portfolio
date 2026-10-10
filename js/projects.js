@@ -19,6 +19,11 @@
       description: 'Smart irrigation system combining IoT, solar energy and software to optimise agricultural water management.',
       technologies: ['ESP32', 'Sensors', 'Solar', 'Backend', 'Dashboard'],
       role: 'System design · Embedded + software',
+      image: 'assets/projects/idrotech/cover.jpg',
+      gallery: [
+        'assets/projects/idrotech/1.jpg',
+        'assets/projects/idrotech/2.jpg'
+      ],
       caseStudy: {
         problem: 'Small-scale farmers irrigate on habit rather than soil condition — wasting water and energy where supply is limited.',
         solution: 'A monitoring and control system that reads soil moisture, decides whether irrigation is needed, and reports status to a dashboard.',
@@ -38,6 +43,11 @@
       description: 'Low-cost agricultural robotics prototype — 4WD rover, embedded control, designed for local prototyping.',
       technologies: ['4WD chassis', 'Embedded control', 'Electronics', 'Prototyping'],
       role: 'Prototyping · Embedded exploration',
+      image: 'assets/projects/agrobot/cover.jpg',
+      gallery: [
+        'assets/projects/agrobot/agrobot1.jpg',
+        'assets/projects/agrobot/agrobot2.jpg'
+      ],
       caseStudy: {
         problem: 'Exploration of affordable agricultural robotics for local contexts, where imported systems are out of reach.',
         solution: 'A prototype rover designed around available components and local assembly, focused on learning and iterating rather than production readiness.',
@@ -57,6 +67,8 @@
       description: 'Placeholder entry — replace with real project details when available.',
       technologies: ['Web', 'Backend'],
       role: '—',
+      image: 'assets/projects/chaincacao/cover.jpg',
+      gallery: [],
       caseStudy: {
         problem: 'Placeholder — replace with the real problem statement.',
         solution: 'Placeholder — replace with the real solution.',
@@ -76,6 +88,8 @@
       description: 'Placeholder entry — replace with a real hardware prototype.',
       technologies: ['3D printing', 'Electronics'],
       role: '—',
+      image: 'assets/projects/fablab-prototype/cover.jpg',
+      gallery: [],
       caseStudy: {
         problem: 'Placeholder.',
         solution: 'Placeholder.',
@@ -98,8 +112,24 @@
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[c]);
 
+  const initials = (title) => {
+    const words = title.trim().split(/\s+/);
+    return (words.length === 1 ? words[0].slice(0, 2) : words.slice(0, 2).map(w => w[0]).join('')).toUpperCase();
+  };
+
   const cardTemplate = (p) => `
     <article class="project-card" data-project-id="${escape(p.id)}" tabindex="0" role="button" aria-label="Open case study: ${escape(p.title)}">
+      <div class="project-card__media">
+        <img
+          src="${escape(p.image)}"
+          alt=""
+          class="project-card__img"
+          loading="lazy"
+          decoding="async"
+          onerror="this.closest('.project-card').classList.add('project-card--no-image'); this.remove();"
+        >
+        <span class="project-card__fallback" aria-hidden="true">${escape(initials(p.title))}</span>
+      </div>
       <div class="project-card__head">
         <span class="project-card__cat">${escape(p.category.toUpperCase())}</span>
         <span class="project-card__year">${escape(p.year)}</span>
@@ -198,10 +228,20 @@
 
       <div class="case-study__section">
         <h3>Images</h3>
-        <div class="case-study__placeholder">
-          Replace with real images of this project<br/>
-          assets/projects/${escape(project.id)}/*.jpg
-        </div>
+        ${project.gallery && project.gallery.length ? `
+          <div class="case-study__gallery">
+            ${project.gallery.map((src, i) => `
+              <img src="${escape(src)}" alt="${escape(project.title)} — image ${i + 1}"
+                loading="lazy" decoding="async"
+                onerror="this.remove();">
+            `).join('')}
+          </div>
+        ` : `
+          <div class="case-study__placeholder">
+            No images added yet for this project.<br/>
+            Drop files into assets/projects/${escape(project.id)}/ and list them in js/projects.js
+          </div>
+        `}
       </div>
     `;
     modal.classList.add('is-open');

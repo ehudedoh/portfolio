@@ -521,6 +521,23 @@ p { margin: 0 0 1em; }
   animation: card-in .5s var(--ease) forwards;
 }
 .project-card:hover { border-color: var(--line); transform: translateY(-3px); background: var(--bg-3); }
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-3);
+  border: 1px solid var(--line-soft);
+}
+.project-card__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+.project-card:hover .project-card__img { transform: scale(1.04); }
+.project-card__fallback {
+  position: absolute; inset: 0;
+  display: none; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 600;
+  color: var(--fg-3); letter-spacing: .04em;
+}
+.project-card--no-image .project-card__fallback { display: flex; }
 .project-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .project-card__cat { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; color: var(--accent); }
 .project-card__year { font-family: var(--font-mono); font-size: .68rem; color: var(--fg-3); }
@@ -733,6 +750,24 @@ p { margin: 0 0 1em; }
 .case-study__section li { color: var(--fg-2); font-size: .94rem; padding-left: 1.25rem; position: relative; }
 .case-study__section li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 1px; background: var(--accent); }
 .case-study__placeholder {
+  border: 1px dashed var(--line);
+  padding: 2rem; border-radius: var(--radius-sm);
+  color: var(--fg-3); font-size: .84rem;
+  font-family: var(--font-mono); text-align: center;
+}
+.case-study__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .75rem;
+}
+.case-study__gallery img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--radius-sm); border: 1px solid var(--line-soft);
+  display: block;
+}
+.case-study__gallery:empty::after {
+  content: "No images added yet for this project.";
+  display: block;
   border: 1px dashed var(--line);
   padding: 2rem; border-radius: var(--radius-sm);
   color: var(--fg-3); font-size: .84rem;
