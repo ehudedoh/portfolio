@@ -7,6 +7,9 @@
 
   const PROJECTS = (window.SITE && window.SITE.projects) || [];
 
+  /* ------------------------------------------------------------
+     Render cards
+  ------------------------------------------------------------ */
   const grid = document.querySelector('[data-projects]');
   if (!grid) return;
 
@@ -14,8 +17,26 @@
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[c]);
 
-  const cardTemplate = (p) => `
+  const initials = (title) => {
+    const words = title.trim().split(/\s+/);
+    return (words.length === 1 ? words[0].slice(0, 2) : words.slice(0, 2).map(w => w[0]).join('')).toUpperCase();
+  };
+
+  const cardTemplate = (p) => {
+    const cover = p.images?.[0];
+    return `
     <article class="project-card" data-project-id="${escape(p.id)}" tabindex="0" role="button" aria-label="Open case study: ${escape(p.title)}">
+      <div class="project-card__media${cover ? '' : ' project-card--no-image'}">
+        ${cover ? `<img
+          src="${escape(cover)}"
+          alt=""
+          class="project-card__img"
+          loading="lazy"
+          decoding="async"
+          onerror="this.closest('.project-card__media').classList.add('project-card--no-image'); this.remove();"
+        >` : ''}
+        <span class="project-card__fallback" aria-hidden="true">${escape(initials(p.title))}</span>
+      </div>
       <div class="project-card__head">
         <span class="project-card__cat">${escape(p.category.toUpperCase())}</span>
         <span class="project-card__year">${escape(p.year)}</span>
@@ -33,6 +54,7 @@
       </span>
     </article>
   `;
+  };
 
   const render = (filter = 'all') => {
     const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);

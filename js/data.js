@@ -5,8 +5,8 @@
    projets, liens, photos, etc. Pas besoin de toucher au HTML.
 
    Images :
-     Portrait  → assets/images/headshot.png
-     OG cover  → assets/images/og-cover.jpg
+     Portrait  → assets/images/headshot.webp
+     OG cover  → assets/projects/idrotech/cover.jpg
      Projet    → assets/projects/<id>/01.jpg, 02.jpg, ...
    ============================================================ */
 
@@ -18,7 +18,7 @@ window.SITE = {
     description: 'Ehud Edoh — Young software engineer based in Togo building practical technology at the intersection of software, IoT, electronics and prototyping.',
     author: 'Ehud Enam Edoh',
     url: 'https://ehudedoh.dev/',
-    ogImage: 'assets/images/og-cover.jpg',
+    ogImage: 'assets/projects/idrotech/cover.jpg',
     favicon: 'assets/icons/favicon.svg',
     knowsAbout: ['Software Engineering', 'IoT', 'Embedded Systems', 'Prototyping', 'Robotics']
   },
@@ -32,7 +32,7 @@ window.SITE = {
     location: 'Lomé, Togo',
     country: 'TG',
     coordinates: '6.1319° N, 1.2228° E',
-    photo: 'assets/images/headshot.png',
+    photo: 'assets/images/headshot.webp',
     photoAlt: 'Portrait of Ehud Enam Edoh'
   },
 
@@ -134,7 +134,7 @@ window.SITE = {
       description: 'Smart irrigation system combining IoT, solar energy and software to optimise agricultural water management.',
       technologies: ['ESP32', 'Sensors', 'Solar', 'Backend', 'Dashboard'],
       role: 'System design · Embedded + software',
-      images: [],
+      images: ['assets/projects/idrotech/cover.jpg'],
       badges: ['Togo Code Run 2026 · 1st Prize', 'IoT', 'Embedded', 'Software'],
       dna: { Problem: 90, Software: 80, Hardware: 85, Impact: 70, Learning: 95 },
       architecture: ['Sensor', 'ESP32', 'Backend', 'Database', 'Dashboard'],
@@ -185,7 +185,7 @@ window.SITE = {
       description: 'Low-cost agricultural robotics prototype — 4WD rover, embedded control, designed for local prototyping.',
       technologies: ['4WD chassis', 'Embedded control', 'Electronics', 'Prototyping'],
       role: 'Prototyping · Embedded exploration',
-      images: [],
+      images: ['assets/projects/agrobot/cover.jpg', 'assets/projects/agrobot/agrobot1.jpg'],
       caseStudy: {
         problem: 'Exploration of affordable agricultural robotics for local contexts, where imported systems are out of reach.',
         solution: 'A prototype rover designed around available components and local assembly, focused on learning and iterating rather than production readiness.',
