@@ -68,6 +68,6 @@
 
 /* Touch targets on mobile */
 @media (hover: none), (pointer: coarse) {
-  .filter, .chip, .case__tab, .nav__toggle, .theme-toggle { min-height: 40px; }
+  .filter, .chip, .case__tab, .nav__toggle, .theme-toggle, .language-select { min-height: 40px; }
   .btn { padding-block: 1rem; }
 }

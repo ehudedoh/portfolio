@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const SITE = window.SITE;
+  let SITE = window.SITE;
   if (!SITE) return;
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -73,12 +73,12 @@
 
     setHtml('[data-footer-brand]', `
       <strong>${escape(p.firstName)} ${escape(p.lastName)}</strong>
-      <span class="mono">${escape(p.jobTitle)} · IoT · Prototyping</span>
+      <span class="mono">${escape(p.jobTitle)} · IoT · ${window.t('footer.prototyping')}</span>
     `);
     setHtml('[data-footer-links]', `
       <a href="${escape(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
       <a href="${escape(c.github)}" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:${escape(c.email)}">Email</a>
+      <a href="mailto:${escape(c.email)}">${window.t('contact.email')}</a>
     `);
     setHtml('[data-footer-meta]', `
       <span class="mono">© ${escape(SITE.year)} ${escape(p.firstName)} ${escape(p.lastName)}</span>
@@ -95,7 +95,7 @@
     setText('[data-hero-cta-primary]', h.primaryCta);
     setText('[data-hero-cta-secondary]', h.secondaryCta);
     setText('[data-hero-based]', h.basedIn);
-    setText('[data-currently-building]', `Currently building · ${SITE.currentlyBuilding}`);
+    setText('[data-currently-building]', `${window.t('hero.currentlyBuilding')} · ${SITE.currentlyBuilding}`);
   };
 
   /* ---------- About ---------- */
@@ -155,27 +155,27 @@
 
     setHtml('[data-featured-body]', `
       <article class="case__panel is-active" data-case-panel="problem" role="tabpanel">
-        <h3>Problem</h3>
+        <h3>${window.t('case.problem')}</h3>
         <p>${escape(cs.problemDetail || cs.problem)}</p>
         ${cs.problemList?.length ? `<ul class="case__list">${list(cs.problemList)}</ul>` : ''}
       </article>
       <article class="case__panel" data-case-panel="system" role="tabpanel" hidden>
-        <h3>System</h3>
+        <h3>${window.t('case.system')}</h3>
         <p>${escape(cs.system || cs.solution)}</p>
-        ${arch ? `<div class="arch" aria-label="System architecture">${arch}</div>` : ''}
+        ${arch ? `<div class="arch" aria-label="${window.t('case.architecture')}">${arch}</div>` : ''}
       </article>
       <article class="case__panel" data-case-panel="hardware" role="tabpanel" hidden>
-        <h3>Hardware</h3>
+        <h3>${window.t('case.hardware')}</h3>
         <p>${escape(cs.hardwareIntro || '')}</p>
         ${cs.hardware?.length ? `<ul class="case__list">${list(cs.hardware)}</ul>` : ''}
       </article>
       <article class="case__panel" data-case-panel="software" role="tabpanel" hidden>
-        <h3>Software</h3>
+        <h3>${window.t('case.software')}</h3>
         <p>${escape(cs.softwareIntro || '')}</p>
         ${cs.software?.length ? `<ul class="case__list">${list(cs.software)}</ul>` : ''}
       </article>
       <article class="case__panel" data-case-panel="result" role="tabpanel" hidden>
-        <h3>Result</h3>
+        <h3>${window.t('case.result')}</h3>
         <p>${escape(cs.result || '')}</p>
         ${cs.resultNote ? `<p class="case__note">${escape(cs.resultNote)}</p>` : ''}
       </article>
@@ -183,12 +183,12 @@
 
     if (p.dna) {
       setHtml('[data-featured-dna]', Object.entries(p.dna).map(([k, v]) => `
-        <div class="dna__axis"><span>${escape(k)}</span><span class="dna__bar" style="--v: ${Number(v)}%"></span></div>
+        <div class="dna__axis"><span>${window.t(`dna.${k.toLowerCase()}`)}</span><span class="dna__bar" style="--v: ${Number(v)}%"></span></div>
       `).join(''));
     }
 
     const rail = $('[data-case] .case__rail');
-    if (rail) rail.setAttribute('aria-label', `${p.title} case study sections`);
+    if (rail) rail.setAttribute('aria-label', `${p.title} ${window.t('case.rail')}`);
 
     const tabs = $$('[data-case-tab]');
     const panels = $$('[data-case-panel]');
@@ -358,7 +358,7 @@
     setHtml('[data-contact-title]', c.title);
     setHtml('[data-contact-channels]', `
       <a class="contact__link" href="mailto:${escape(c.email)}" data-magnetic>
-        <span class="mono">Email</span><span>${escape(c.email)}</span>
+        <span class="mono">${window.t('contact.email')}</span><span>${escape(c.email)}</span>
       </a>
       <a class="contact__link" href="${escape(c.github)}" target="_blank" rel="noopener" data-magnetic>
         <span class="mono">GitHub</span><span>${escape(c.githubLabel)}</span>
@@ -369,18 +369,27 @@
     `);
   };
 
-  renderHead();
-  renderChrome();
-  renderHero();
-  renderAbout();
-  renderProcess();
-  renderFeatured();
-  renderFilters();
-  renderLog();
-  renderConstraints();
-  renderJourney();
-  renderAchievements();
-  renderTech();
-  renderBeyond();
-  renderContact();
+  const render = () => {
+    SITE = window.SITE;
+    renderHead();
+    renderChrome();
+    renderHero();
+    renderAbout();
+    renderProcess();
+    renderFeatured();
+    renderFilters();
+    renderLog();
+    renderConstraints();
+    renderJourney();
+    renderAchievements();
+    renderTech();
+    renderBeyond();
+    renderContact();
+  };
+
+  render();
+  window.addEventListener('site-language-change', () => {
+    render();
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+  });
 })();

@@ -50,7 +50,7 @@
 </head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <!-- Scroll progress -->
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -66,18 +66,24 @@
         <div class="nav__inner">
             <a href="#hero" class="nav__logo" aria-label="Home" data-logo></a>
 
-            <nav class="nav__links" aria-label="Primary">
-                <a href="#about" data-nav-link>About</a>
-                <a href="#projects" data-nav-link>Projects</a>
-                <a href="#journey" data-nav-link>Journey</a>
-                <a href="#contact" data-nav-link>Contact</a>
+            <nav class="nav__links" aria-label="Primary" data-i18n-aria-label="nav.primary">
+                <a href="#about" data-nav-link data-i18n="nav.about">About</a>
+                <a href="#projects" data-nav-link data-i18n="nav.projects">Projects</a>
+                <a href="#journey" data-nav-link data-i18n="nav.journey">Journey</a>
+                <a href="#contact" data-nav-link data-i18n="nav.contact">Contact</a>
             </nav>
 
             <div class="nav__meta">
                 <span class="nav__status" data-status>
                     <span class="dot"></span><span data-status-text>ONLINE</span>
                 </span>
-                <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+                <select class="language-select" id="language-select" data-language-select aria-label="Language"
+                    data-i18n-aria-label="language.label">
+                    <option value="en" data-i18n="language.english">English</option>
+                    <option value="es" data-i18n="language.spanish">Español</option>
+                </select>
+                <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"
+                    data-i18n-aria-label="theme.toggle">
                     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                         <path class="theme-toggle__sun"
                             d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4"
@@ -98,11 +104,11 @@
     <!-- MOBILE MENU -->
     <div class="menu" data-menu aria-hidden="true">
         <div class="menu__inner">
-            <nav class="menu__links" aria-label="Mobile">
-                <a href="#about" data-menu-link><span>01</span>About</a>
-                <a href="#projects" data-menu-link><span>02</span>Projects</a>
-                <a href="#journey" data-menu-link><span>03</span>Journey</a>
-                <a href="#contact" data-menu-link><span>04</span>Contact</a>
+            <nav class="menu__links" aria-label="Mobile" data-i18n-aria-label="nav.mobile">
+                <a href="#about" data-menu-link><span>01</span><span data-i18n="nav.about">About</span></a>
+                <a href="#projects" data-menu-link><span>02</span><span data-i18n="nav.projects">Projects</span></a>
+                <a href="#journey" data-menu-link><span>03</span><span data-i18n="nav.journey">Journey</span></a>
+                <a href="#contact" data-menu-link><span>04</span><span data-i18n="nav.contact">Contact</span></a>
             </nav>
             <div class="menu__foot" data-menu-foot></div>
         </div>
@@ -138,16 +144,16 @@
                 </svg>
                 <div class="hero__pipeline" data-pipeline>
                     <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
-                            class="pipeline__label">IDEA</span></div>
+                            class="pipeline__label" data-i18n="pipeline.idea">IDEA</span></div>
                     <div class="pipeline__line"></div>
                     <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
-                            class="pipeline__label">CODE</span></div>
+                            class="pipeline__label" data-i18n="pipeline.code">CODE</span></div>
                     <div class="pipeline__line"></div>
                     <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
-                            class="pipeline__label">HARDWARE</span></div>
+                            class="pipeline__label" data-i18n="pipeline.hardware">HARDWARE</span></div>
                     <div class="pipeline__line"></div>
                     <div class="pipeline__stage" data-stage><span class="pipeline__dot"></span><span
-                            class="pipeline__label">REAL&nbsp;WORLD</span></div>
+                            class="pipeline__label" data-i18n="pipeline.realWorld">REAL WORLD</span></div>
                 </div>
             </div>
 
@@ -173,7 +179,7 @@
             </div>
 
             <div class="hero__scroll" aria-hidden="true">
-                <span class="mono">SCROLL</span>
+                <span class="mono" data-i18n="scroll">SCROLL</span>
                 <span class="hero__scroll-line"></span>
             </div>
         </section>
@@ -188,12 +194,13 @@
 
                 <div class="about">
                     <figure class="about__photo reveal">
-                        <img data-about-photo src="" alt="" width="800" height="1000"
+                        <img data-about-photo src="" alt="" width="500" height="500"
                             loading="lazy" decoding="async">
                         <figcaption class="mono" data-about-caption></figcaption>
                     </figure>
                     <div class="about__lede reveal" data-about-lede></div>
-                    <aside class="about__facts reveal" aria-label="Quick facts" data-about-facts></aside>
+                    <aside class="about__facts reveal" aria-label="Quick facts" data-i18n-aria-label="about.facts"
+                        data-about-facts></aside>
                 </div>
             </div>
         </section>
@@ -221,23 +228,24 @@
                 </header>
 
                 <div class="case" data-case>
-                    <div class="case__rail" role="tablist" aria-label="IDROTECH case study sections">
+                    <div class="case__rail" role="tablist" aria-label="IDROTECH case study sections"
+                        data-i18n-aria-label="case.rail">
                         <button class="case__tab is-active" data-case-tab="problem" role="tab"
-                            aria-selected="true">Problem</button>
+                            aria-selected="true" data-i18n="case.problem">Problem</button>
                         <button class="case__tab" data-case-tab="system" role="tab"
-                            aria-selected="false">System</button>
+                            aria-selected="false" data-i18n="case.system">System</button>
                         <button class="case__tab" data-case-tab="hardware" role="tab"
-                            aria-selected="false">Hardware</button>
+                            aria-selected="false" data-i18n="case.hardware">Hardware</button>
                         <button class="case__tab" data-case-tab="software" role="tab"
-                            aria-selected="false">Software</button>
+                            aria-selected="false" data-i18n="case.software">Software</button>
                         <button class="case__tab" data-case-tab="result" role="tab"
-                            aria-selected="false">Result</button>
+                            aria-selected="false" data-i18n="case.result">Result</button>
                     </div>
 
                     <div class="case__body" data-featured-body></div>
 
-                    <div class="case__dna" aria-label="Project DNA">
-                        <span class="case__dna-title mono">PROJECT DNA</span>
+                    <div class="case__dna" aria-label="Project DNA" data-i18n-aria-label="case.dna">
+                        <span class="case__dna-title mono" data-i18n="case.dna">PROJECT DNA</span>
                         <div class="dna" data-featured-dna></div>
                     </div>
                 </div>
@@ -252,7 +260,8 @@
                     <h2 class="section__title" data-projects-title></h2>
                 </header>
 
-                <div class="filters reveal" role="tablist" aria-label="Project filters" data-project-filters></div>
+                <div class="filters reveal" role="tablist" aria-label="Project filters"
+                    data-i18n-aria-label="filters.label" data-project-filters></div>
 
                 <div class="projects" data-projects aria-live="polite"></div>
             </div>
@@ -318,8 +327,8 @@
                     <div class="tech__list reveal" data-tech-groups></div>
 
                     <aside class="tech__panel reveal" data-tech-panel>
-                        <span class="mono tech__panel-kicker">SELECTED</span>
-                        <h3 class="tech__panel-title" data-tech-title-panel>Select a technology</h3>
+                        <span class="mono tech__panel-kicker" data-i18n="tech.selected">SELECTED</span>
+                        <h3 class="tech__panel-title" data-tech-title-panel data-i18n="tech.select">Select a technology</h3>
                         <p class="tech__panel-cat" data-tech-cat></p>
                         <p class="tech__panel-desc" data-tech-desc></p>
                         <div class="tech__panel-projects" data-tech-projects></div>
@@ -362,22 +371,22 @@
 
                     <form class="contact__form reveal" data-contact-form novalidate>
                         <div class="field">
-                            <label for="cf-name" class="mono">Name</label>
+                            <label for="cf-name" class="mono" data-i18n="form.name">Name</label>
                             <input id="cf-name" name="name" type="text" autocomplete="name" required />
                             <span class="field__err" data-err="name"></span>
                         </div>
                         <div class="field">
-                            <label for="cf-email" class="mono">Email</label>
+                            <label for="cf-email" class="mono" data-i18n="form.email">Email</label>
                             <input id="cf-email" name="email" type="email" autocomplete="email" required />
                             <span class="field__err" data-err="email"></span>
                         </div>
                         <div class="field">
-                            <label for="cf-message" class="mono">Message</label>
+                            <label for="cf-message" class="mono" data-i18n="form.message">Message</label>
                             <textarea id="cf-message" name="message" rows="5" required></textarea>
                             <span class="field__err" data-err="message"></span>
                         </div>
                         <button type="submit" class="btn btn--primary" data-contact-submit data-magnetic>
-                            <span data-contact-label>Send message</span>
+                            <span data-contact-label data-i18n="form.send">Send message</span>
                         </button>
                         <p class="form-status" data-form-status role="status" aria-live="polite"></p>
                     </form>
@@ -399,7 +408,8 @@
     <div class="modal" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal__backdrop" data-modal-close></div>
         <div class="modal__panel" role="document">
-            <button class="modal__close" data-modal-close aria-label="Close case study">
+            <button class="modal__close" data-modal-close aria-label="Close case study"
+                data-i18n-aria-label="modal.close">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                 </svg>
@@ -412,6 +422,7 @@
     <div class="egg" data-egg aria-hidden="true"></div>
 
     <script src="js/data.js" defer></script>
+    <script src="js/i18n.js" defer></script>
     <script src="js/content.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/navigation.js" defer></script>

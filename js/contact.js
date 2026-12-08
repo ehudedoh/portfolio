@@ -15,39 +15,43 @@
   const ENDPOINT = (window.SITE && window.SITE.contact && window.SITE.contact.formEndpoint) || null;
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const errors = {};
+  let stateMessage = '';
 
-  const setError = (name, msg) => {
+  const setError = (name, messageKey) => {
+    errors[name] = messageKey;
     const field = form.querySelector(`[name="${name}"]`)?.closest('.field');
     const err = form.querySelector(`[data-err="${name}"]`);
-    if (field) field.classList.toggle('has-error', !!msg);
-    if (err) err.textContent = msg || '';
+    if (field) field.classList.toggle('has-error', !!messageKey);
+    if (err) err.textContent = messageKey ? window.t(messageKey) : '';
   };
 
   const validate = (data) => {
     let ok = true;
-    if (!data.name || data.name.trim().length < 2) { setError('name', 'Please enter your name.'); ok = false; }
+    if (!data.name || data.name.trim().length < 2) { setError('name', 'contact.invalidName'); ok = false; }
     else setError('name', '');
 
-    if (!EMAIL_RE.test(data.email || '')) { setError('email', 'Please enter a valid email.'); ok = false; }
+    if (!EMAIL_RE.test(data.email || '')) { setError('email', 'contact.invalidEmail'); ok = false; }
     else setError('email', '');
 
-    if (!data.message || data.message.trim().length < 10) { setError('message', 'Message should be at least 10 characters.'); ok = false; }
+    if (!data.message || data.message.trim().length < 10) { setError('message', 'contact.invalidMessage'); ok = false; }
     else setError('message', '');
 
     return ok;
   };
 
-  const setState = (state, msg = '') => {
+  const setState = (state, messageKey = '') => {
+    stateMessage = messageKey;
     form.dataset.state = state;
     if (submitBtn) submitBtn.disabled = state === 'sending';
     if (submitLabel) {
       submitLabel.textContent =
-        state === 'sending' ? 'Sending…' :
-        state === 'success' ? 'Sent ✓' :
-        'Send message';
+        state === 'sending' ? window.t('contact.sending') :
+        state === 'success' ? window.t('contact.sent') :
+        window.t('form.send');
     }
     if (status) {
-      status.textContent = msg;
+      status.textContent = messageKey ? window.t(messageKey) : '';
       status.classList.toggle('is-ok', state === 'success');
       status.classList.toggle('is-err', state === 'error');
     }
@@ -58,11 +62,11 @@
     const data = Object.fromEntries(new FormData(form).entries());
 
     if (!validate(data)) {
-      setState('error', 'Please fix the fields above.');
+      setState('error', 'contact.fixFields');
       return;
     }
 
-    setState('sending', 'Sending your message…');
+    setState('sending', 'contact.sendingMessage');
 
     try {
       if (ENDPOINT) {
@@ -77,11 +81,11 @@
            Replace with real integration before deploying. */
         await new Promise(r => setTimeout(r, 900));
       }
-      setState('success', 'Message sent. I\'ll get back to you soon.');
+      setState('success', 'contact.success');
       form.reset();
       setTimeout(() => setState('idle', ''), 4000);
     } catch (err) {
-      setState('error', 'Something went wrong. Try again or email me directly.');
+      setState('error', 'contact.error');
     }
   });
 
@@ -89,5 +93,10 @@
   form.addEventListener('input', (e) => {
     const name = e.target.name;
     if (name) setError(name, '');
+  });
+
+  window.addEventListener('site-language-change', () => {
+    Object.entries(errors).forEach(([name, messageKey]) => setError(name, messageKey));
+    setState(form.dataset.state || 'idle', stateMessage);
   });
 })();

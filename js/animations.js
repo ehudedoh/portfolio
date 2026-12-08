@@ -115,16 +115,25 @@
 
       /* hover states */
       const setLabel = (txt) => label && (label.textContent = txt);
-      document.querySelectorAll('a, button, [data-magnetic], .project-card').forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          const l = el.dataset.cursor || el.classList.contains('project-card') ? 'VIEW' : '';
-          ring.setAttribute('data-cursor-label', l);
-          setLabel(l);
-        });
-        el.addEventListener('mouseleave', () => {
-          ring.removeAttribute('data-cursor-label');
-          setLabel('');
-        });
+      const interactiveSelector = 'a, button, [data-magnetic], .project-card';
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target instanceof Element ? e.target.closest(interactiveSelector) : null;
+        const previous = e.relatedTarget instanceof Element
+          ? e.relatedTarget.closest(interactiveSelector)
+          : null;
+        if (!target || target === previous) return;
+        const cursorLabel = target.dataset.cursor || (target.classList.contains('project-card') ? 'VIEW' : '');
+        ring.setAttribute('data-cursor-label', cursorLabel);
+        setLabel(cursorLabel);
+      });
+      document.addEventListener('mouseout', (e) => {
+        const target = e.target instanceof Element ? e.target.closest(interactiveSelector) : null;
+        const next = e.relatedTarget instanceof Element
+          ? e.relatedTarget.closest(interactiveSelector)
+          : null;
+        if (!target || target === next) return;
+        ring.removeAttribute('data-cursor-label');
+        setLabel('');
       });
     }
   }
@@ -133,7 +142,10 @@
      Magnetic buttons (desktop, subtle)
   ------------------------------------------------------------ */
   if (!isTouch && !prefersReduced) {
-    document.querySelectorAll('[data-magnetic]').forEach(el => {
+    const initialized = new WeakSet();
+    const initialize = (el) => {
+      if (initialized.has(el)) return;
+      initialized.add(el);
       const strength = 0.25;
       let raf = null;
       let tx = 0, ty = 0, cx = 0, cy = 0;
@@ -159,6 +171,10 @@
         tx = 0; ty = 0;
         if (!raf) raf = requestAnimationFrame(animate);
       });
+    };
+    document.addEventListener('mouseover', (e) => {
+      const el = e.target instanceof Element ? e.target.closest('[data-magnetic]') : null;
+      if (el) initialize(el);
     });
   }
 })();

@@ -5,7 +5,7 @@
    projets, liens, photos, etc. Pas besoin de toucher au HTML.
 
    Images :
-     Portrait  → assets/images/headshot.webp
+     Portrait  → assets/images/headshot.png
      OG cover  → assets/projects/idrotech/cover.jpg
      Projet    → assets/projects/<id>/01.jpg, 02.jpg, ...
    ============================================================ */
@@ -32,7 +32,7 @@ window.SITE = {
     location: 'Lomé, Togo',
     country: 'TG',
     coordinates: '6.1319° N, 1.2228° E',
-    photo: 'assets/images/headshot.webp',
+    photo: 'assets/images/headshot.png',
     photoAlt: 'Portrait of Ehud Enam Edoh'
   },
 

@@ -35,14 +35,14 @@
     menu.classList.add('is-open');
     menu.setAttribute('aria-hidden', 'false');
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Close menu');
+    toggle.setAttribute('aria-label', window.t('menu.close'));
     document.body.style.overflow = 'hidden';
   };
   const closeMenu = () => {
     menu.classList.remove('is-open');
     menu.setAttribute('aria-hidden', 'true');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open menu');
+    toggle.setAttribute('aria-label', window.t('menu.open'));
     document.body.style.overflow = '';
   };
   toggle?.addEventListener('click', () => {
@@ -51,6 +51,9 @@
   menuLinks.forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu();
+  });
+  window.addEventListener('site-language-change', () => {
+    toggle?.setAttribute('aria-label', window.t(menu.classList.contains('is-open') ? 'menu.close' : 'menu.open'));
   });
 
   /* --- Active section highlight --- */
