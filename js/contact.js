@@ -12,8 +12,7 @@
   const submitBtn = form.querySelector('[data-contact-submit]');
   const submitLabel = form.querySelector('[data-contact-label]');
 
-  /* ---- Placeholder endpoint ---- */
-  const ENDPOINT = null; // e.g. 'https://formspree.io/f/xxxx'
+  const ENDPOINT = (window.SITE && window.SITE.contact && window.SITE.contact.formEndpoint) || null;
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

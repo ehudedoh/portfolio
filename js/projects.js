@@ -1,100 +1,16 @@
 /* ============================================================
-   projects.js — project data, filtering, case study modal
+   projects.js — cards, filtering, case study modal
+   Data lives in js/data.js (SITE.projects)
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ------------------------------------------------------------
-     PROJECT DATA
-     Add/edit projects here. Categories: software, iot, hardware, robotics
-     Replace `image` and case study placeholders as real assets arrive.
-  ------------------------------------------------------------ */
-  const PROJECTS = [
-    {
-      id: 'idrotech',
-      title: 'IDROTECH',
-      category: 'iot',
-      year: '2026',
-      status: 'Prototype · Awarded',
-      description: 'Smart irrigation system combining IoT, solar energy and software to optimise agricultural water management.',
-      technologies: ['ESP32', 'Sensors', 'Solar', 'Backend', 'Dashboard'],
-      role: 'System design · Embedded + software',
-      caseStudy: {
-        problem: 'Small-scale farmers irrigate on habit rather than soil condition — wasting water and energy where supply is limited.',
-        solution: 'A monitoring and control system that reads soil moisture, decides whether irrigation is needed, and reports status to a dashboard.',
-        hardware: ['ESP32 controller', 'Soil moisture sensor', 'Solar-assisted power', 'Relay-driven pump control'],
-        software: ['Embedded firmware', 'Backend ingestion API', 'Database for readings', 'Web dashboard'],
-        challenges: ['Unstable readings under variable power', 'Designing for local component availability', 'Balancing simplicity and capability'],
-        learnings: ['Power quality affects sensor behaviour', 'Feasibility is a design constraint, not an afterthought'],
-        result: 'Awarded 1st Prize at Togo Code Run 2026.'
-      }
-    },
-    {
-      id: 'agrobot',
-      title: 'AGROBOT',
-      category: 'robotics',
-      year: '2026',
-      status: 'In development',
-      description: 'Low-cost agricultural robotics prototype — 4WD rover, embedded control, designed for local prototyping.',
-      technologies: ['4WD chassis', 'Embedded control', 'Electronics', 'Prototyping'],
-      role: 'Prototyping · Embedded exploration',
-      caseStudy: {
-        problem: 'Exploration of affordable agricultural robotics for local contexts, where imported systems are out of reach.',
-        solution: 'A prototype rover designed around available components and local assembly, focused on learning and iterating rather than production readiness.',
-        hardware: ['4WD chassis', 'Motor drivers', 'Microcontroller', 'Custom enclosure'],
-        software: ['Embedded control logic', 'Motor sequencing', 'Experimental'],
-        challenges: ['Power consumption', 'Mechanical reliability on uneven ground', 'Component sourcing'],
-        learnings: ['Mechanical design is a loop', 'Battery strategy drives the whole design'],
-        result: 'Ongoing prototype — not production ready.'
-      }
-    },
-    {
-      id: 'chaincacao',
-      title: 'ChainCacao',
-      category: 'software',
-      year: '—',
-      status: 'Concept / placeholder',
-      description: 'Placeholder entry — replace with real project details when available.',
-      technologies: ['Web', 'Backend'],
-      role: '—',
-      caseStudy: {
-        problem: 'Placeholder — replace with the real problem statement.',
-        solution: 'Placeholder — replace with the real solution.',
-        hardware: [],
-        software: ['Placeholder'],
-        challenges: [],
-        learnings: [],
-        result: 'Placeholder.'
-      }
-    },
-    {
-      id: 'fablab-prototype',
-      title: 'FabLab Prototype',
-      category: 'hardware',
-      year: '—',
-      status: 'Placeholder',
-      description: 'Placeholder entry — replace with a real hardware prototype.',
-      technologies: ['3D printing', 'Electronics'],
-      role: '—',
-      caseStudy: {
-        problem: 'Placeholder.',
-        solution: 'Placeholder.',
-        hardware: ['Placeholder'],
-        software: [],
-        challenges: [],
-        learnings: [],
-        result: 'Placeholder.'
-      }
-    }
-  ];
+  const PROJECTS = (window.SITE && window.SITE.projects) || [];
 
-  /* ------------------------------------------------------------
-     Render cards
-  ------------------------------------------------------------ */
   const grid = document.querySelector('[data-projects]');
   if (!grid) return;
 
-  const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+  const escape = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[c]);
 
@@ -124,9 +40,6 @@
   };
   render();
 
-  /* ------------------------------------------------------------
-     Filtering
-  ------------------------------------------------------------ */
   const filters = document.querySelectorAll('[data-filter]');
   filters.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -140,14 +53,32 @@
     });
   });
 
-  /* ------------------------------------------------------------
-     Case study modal
-  ------------------------------------------------------------ */
   const modal = document.querySelector('[data-modal]');
   const modalContent = document.querySelector('[data-modal-content]');
 
+  const imagesBlock = (project) => {
+    if (project.images && project.images.length) {
+      return `
+        <div class="case-study__section">
+          <h3>Images</h3>
+          <div class="case-study__images">
+            ${project.images.map((src) => `<img src="${escape(src)}" alt="${escape(project.title)}" loading="lazy">`).join('')}
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="case-study__section">
+        <h3>Images</h3>
+        <div class="case-study__placeholder">
+          Ajoute les fichiers dans<br/>
+          assets/projects/${escape(project.id)}/01.jpg<br/>
+          puis liste-les dans data.js → images
+        </div>
+      </div>`;
+  };
+
   const openModal = (project) => {
-    const cs = project.caseStudy;
+    const cs = project.caseStudy || {};
     modalContent.innerHTML = `
       <span class="case-study__kicker">CASE STUDY · ${escape(project.category.toUpperCase())}</span>
       <h2 class="case-study__title" id="modal-title">${escape(project.title)}</h2>
@@ -196,13 +127,7 @@
         <p>${escape(cs.result)}</p>
       </div>
 
-      <div class="case-study__section">
-        <h3>Images</h3>
-        <div class="case-study__placeholder">
-          Replace with real images of this project<br/>
-          assets/projects/${escape(project.id)}/*.jpg
-        </div>
-      </div>
+      ${imagesBlock(project)}
     `;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');

@@ -8,6 +8,34 @@
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
   /* ------------------------------------------------------------
+     Hero title typewriter
+  ------------------------------------------------------------ */
+  const typedTitle = document.querySelector('[data-typing]');
+  if (typedTitle && !prefersReduced) {
+    const walker = document.createTreeWalker(typedTitle, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) {
+      textNodes.push({ node: walker.currentNode, text: walker.currentNode.textContent });
+    }
+
+    textNodes.forEach(({ node }) => { node.textContent = ''; });
+    let nodeIndex = 0;
+    let charIndex = 0;
+    const typeNextCharacter = () => {
+      const current = textNodes[nodeIndex];
+      if (!current) return;
+
+      current.node.textContent = current.text.slice(0, ++charIndex);
+      if (charIndex >= current.text.length) {
+        nodeIndex++;
+        charIndex = 0;
+      }
+      if (nodeIndex < textNodes.length) setTimeout(typeNextCharacter, 45);
+    };
+    setTimeout(typeNextCharacter, 350);
+  }
+
+  /* ------------------------------------------------------------
      Scroll reveal
   ------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('.reveal, .timeline');

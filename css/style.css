@@ -738,6 +738,16 @@ p { margin: 0 0 1em; }
   color: var(--fg-3); font-size: .84rem;
   font-family: var(--font-mono); text-align: center;
 }
+.case-study__images {
+  display: grid;
+  gap: .75rem;
+}
+.case-study__images img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
 
 /* ---------- Easter egg ---------- */
 .egg {

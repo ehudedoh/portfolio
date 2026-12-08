@@ -1,24 +1,10 @@
 /* ============================================================
-   main.js — bootstrap, system status, currently building
+   main.js — easter egg (contenu : js/data.js)
    ============================================================ */
 (function () {
   'use strict';
 
-  const CONFIG = {
-    status: 'ONLINE',              // 'ONLINE' | 'BUILDING'
-    currentlyBuilding: 'AGROBOT V1 — Agricultural robotics prototype'
-  };
-
   document.addEventListener('DOMContentLoaded', () => {
-    /* System status (nav) */
-    const statusText = document.querySelector('[data-status-text]');
-    if (statusText) statusText.textContent = CONFIG.status;
-
-    /* Currently building (hero foot) */
-    const cb = document.querySelector('[data-currently-building]');
-    if (cb) cb.textContent = 'Currently building · ' + CONFIG.currentlyBuilding;
-
-    /* Easter egg: type "EH" */
     let buffer = '';
     let timer = null;
     const egg = document.querySelector('[data-egg]');
